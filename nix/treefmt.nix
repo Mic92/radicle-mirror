@@ -1,5 +1,20 @@
+{ pkgs, ... }:
 {
-  projectRootFile = "flake.nix";
-  programs.gofmt.enable = true;
-  programs.nixfmt.enable = true;
+  runtimeInputs = [
+    pkgs.go
+    pkgs.nixfmt
+  ];
+  settings = {
+    formatter = {
+      gofmt = {
+        command = "gofmt";
+        options = [ "-w" ];
+        includes = [ "*.go" ];
+      };
+      nixfmt = {
+        command = "nixfmt";
+        includes = [ "*.nix" ];
+      };
+    };
+  };
 }
